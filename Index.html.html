@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Shop Mini</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background:#f2f2f2;
+}
+
+header{
+background:#ff4d4d;
+color:white;
+padding:20px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+display:flex;
+flex-wrap:wrap;
+padding:20px;
+gap:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+width:200px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.product img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+background:#ff4d4d;
+border:none;
+color:white;
+padding:8px 15px;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+position:fixed;
+right:20px;
+top:100px;
+background:white;
+width:250px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.cart ul{
+padding:0;
+list-style:none;
+}
+
+.cart li{
+margin-bottom:8px;
+}
+
+.remove{
+background:black;
+font-size:12px;
+margin-left:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>SHOP MINI</header>
+
+<div class="container">
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Áo Thun</h3>
+<p>200.000đ</p>
+<button onclick="add('Áo Thun',200000)">Thêm</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Giày Sneaker</h3>
+<p>900.000đ</p>
+<button onclick="add('Giày Sneaker',900000)">Thêm</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Túi Xách</h3>
+<p>500.000đ</p>
+<button onclick="add('Túi Xách',500000)">Thêm</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h3>Giỏ hàng</h3>
+
+<ul id="cart"></ul>
+
+<h4>Tổng: <span id="total">0</span> đ</h4>
+
+</div>
+
+<script>
+
+let total = 0
+
+function add(name,price){
+
+let cart = document.getElementById("cart")
+
+let li = document.createElement("li")
+
+li.innerHTML = name + " - " + price + "đ <button class='remove' onclick='removeItem(this,"+price+")'>X</button>"
+
+cart.appendChild(li)
+
+total += price
+
+document.getElementById("total").innerText = total
+
+}
+
+function removeItem(btn,price){
+
+btn.parentElement.remove()
+
+total -= price
+
+document.getElementById("total").innerText = total
+
+}
+
+</script>
+
+</body>
+</html>
